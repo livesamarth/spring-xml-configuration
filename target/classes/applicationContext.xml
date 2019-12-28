@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+       
+	<!--add this and 
+	@Autowired in service or 
+	autowire attribute below
+	 <context:annotation-config /> -->
+	
+	<bean name="customerService"
+	class="com.jfs.service.CustomerServiceImpl" autowire="constructor">
+	<!--setter injection <property name="customerRepository" ref= "customerRepository"></property> -->
+	<!--constructor injection <constructor-arg index="0" ref="customerRepository"/> -->
+	<!-- <constructor-arg type="String" value="123"/> -->
+	</bean>
+	
+	<bean name="customerRepository"
+	class="com.jfs.repository.CustomerRepositoryImpl" />
+	
+</beans>
